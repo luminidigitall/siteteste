@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre — Atelier da Visão</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header>
+  <div class="logo-text" onclick="location.href='index.html'">ATELIER DA <span>VISÃO</span></div>
+  <button class="nav-toggle" id="navToggle" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="mainNav">
+    <a href="index.html">Início</a>
+    <a href="galeria.html">Galeria</a>
+    <a href="visagismo.html">Visagismo</a>
+    <a href="sobre.html" class="active">Sobre</a>
+    <a href="ambiente.html">Nosso Ambiente</a>
+    <a href="agendamento.html">Agendamento</a>
+  </nav>
+  <div class="header-right">
+    <span class="admin-badge" id="adminBadge">ADMIN</span>
+    <button class="login-btn" id="loginBtn" onclick="openLogin()">Entrar</button>
+    <button class="logout-btn" id="logoutBtn" onclick="handleLogoutBtn()">Painel Admin</button>
+    <button class="cart-btn" onclick="toggleCart()">Reservas <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<div class="page-hero page-hero--sm">
+  <p class="hero-eyebrow">Conheça</p>
+  <h1 style="font-size:clamp(1.8rem,4vw,2.8rem)">Sobre o <em>Atelier</em></h1>
+</div>
+<section style="padding:4rem 2rem;background:var(--white)">
+  <div style="max-width:960px;margin:0 auto">
+    <div class="sobre-grid">
+      <div class="sobre-photo-wrap reveal">
+        <div class="sobre-photo-placeholder" id="sobrePlaceholder">Foto do Fundador</div>
+        <img id="sobreImg" class="sobre-photo-img" src="" alt="Fundador">
+        <div class="admin-photo-overlay" onclick="document.getElementById('founderInput').click()">
+          <span>✏ Alterar foto</span>
+        </div>
+        <input type="file" id="founderInput" accept="image/*" style="display:none" onchange="handleFounderPhoto(event)">
+      </div>
+      <div>
+        <p class="sobre-eyebrow reveal">Nossa história</p>
+        <h2 class="sobre-name reveal reveal-delay-1" id="sobreNome">Nome do Fundador</h2>
+        <p class="sobre-role reveal reveal-delay-2" id="sobreCargo">Fundador &amp; Especialista em Visagismo</p>
+        <div class="sobre-divider reveal reveal-delay-2"></div>
+        <p class="sobre-text reveal reveal-delay-3" id="sobreBio1">Aqui você pode colocar a biografia do dono da loja — sua trajetória, experiência no ramo óptico e a paixão que o levou a criar o Atelier da Visão.</p>
+        <p class="sobre-text reveal reveal-delay-4" id="sobreBio2">Este espaço também pode incluir a história de criação da ótica: como surgiu a ideia, os valores que guiam o trabalho e o compromisso com cada cliente.</p>
+        <p class="sobre-quote reveal reveal-delay-5" id="sobreQuote">"A arte de emoldurar o olhar vai muito além de escolher um óculos — é entender quem você é."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this)toggleCart()">
+  <div class="cart-panel">
+    <div class="cart-header"><h3>Suas Reservas</h3><button class="close-x" onclick="toggleCart()">✕</button></div>
+    <div class="cart-items-wrap" id="cartItems"><div class="cart-empty">Nenhuma armação adicionada ainda.</div></div>
+    <div>
+      <div class="cart-total" id="cartTotalRow" style="display:none"><span>Total estimado</span><span id="cartTotalVal"></span></div>
+      <button class="wa-cart-btn" id="waCartBtn" onclick="sendCartWA()" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+        Solicitar via WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="if(event.target===this)closeLogin()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+    <div id="authMain">
+      <div class="modal-title">Minha Conta</div>
+      <div class="modal-sub">Acesse ou crie sua conta no Atelier da Visão</div>
+      <div class="modal-tabs">
+        <button class="mtab active" onclick="switchTab('login')">Entrar</button>
+        <button class="mtab" onclick="switchTab('register')">Criar conta</button>
+      </div>
+      <div class="modal-form active" id="tabLogin">
+        <div class="m-row"><label>E-mail</label><input type="email" id="lEmail" placeholder="seu@email.com"><div class="field-error" id="lEmailErr">Digite um e-mail válido com @</div></div>
+        <div class="m-row"><label>Senha</label><input type="password" id="lPass" placeholder="Sua senha"><div class="field-error" id="lPassErr">Senha obrigatória</div></div>
+        <button class="m-btn" onclick="doLogin()">Entrar</button>
+        <div class="m-hint">Esqueceu a senha? <span onclick="showRecovery()">Recuperar acesso</span></div>
+      </div>
+      <div class="modal-form" id="tabRegister">
+        <div class="m-row"><label>Nome completo</label><input type="text" id="rName" placeholder="Seu nome completo"><div class="field-error" id="rNameErr">Nome obrigatório</div></div>
+        <div class="form-grid-2">
+          <div class="m-row"><label>CPF</label><input type="text" id="rCPF" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)"><div class="field-error" id="rCPFErr">CPF inválido</div></div>
+          <div class="m-row"><label>Telefone</label><input type="text" id="rPhone" placeholder="(21) 99999-0000" maxlength="15" oninput="maskPhone(this)"><div class="field-error" id="rPhoneErr">Obrigatório</div></div>
+        </div>
+        <div class="m-row"><label>E-mail</label><input type="email" id="rEmail" placeholder="seu@email.com"><div class="field-error" id="rEmailErr">E-mail inválido — precisa ter @</div></div>
+        <div class="m-row"><label>Endereço</label><input type="text" id="rAddr" placeholder="Rua, número, bairro"><div class="field-error" id="rAddrErr">Endereço obrigatório</div></div>
+        <div class="m-row"><label>Senha</label><input type="password" id="rPass" placeholder="Mínimo 6 caracteres"><div class="field-error" id="rPassErr">Mínimo 6 caracteres</div></div>
+        <button class="m-btn" onclick="doRegister()">Criar conta</button>
+      </div>
+    </div>
+    <div id="authRecovery" style="display:none">
+      <div class="modal-title">Recuperar senha</div>
+      <div class="modal-sub">Informe seu e-mail e enviaremos as instruções</div>
+      <span class="recover-back" onclick="hideRecovery()">← Voltar para o login</span>
+      <div class="m-row"><label>E-mail cadastrado</label><input type="email" id="recEmail" placeholder="seu@email.com"><div class="field-error" id="recEmailErr">E-mail inválido</div></div>
+      <button class="m-btn" id="recBtn" onclick="doRecovery()">Enviar link de recuperação</button>
+      <div class="recover-success" id="recoverSuccess">✓ Link enviado! Verifique sua caixa de entrada.</div>
+    </div>
+  </div>
+</div>
+<!-- ADMIN PANEL -->
+<div class="modal-overlay" id="adminModal" onclick="if(event.target===this)closeAdminPanel()">
+  <div class="modal admin-panel-modal">
+    <button class="modal-close" onclick="closeAdminPanel()">✕</button>
+    <div class="modal-title">Painel Admin</div>
+    <div class="modal-sub">Gerencie o conteúdo do site</div>
+    <div class="admin-tabs">
+      <button class="atab active" onclick="switchAdminTab('armacoes')">Armações</button>
+      <button class="atab" onclick="switchAdminTab('sobre')">Sobre</button>
+      <button class="atab" onclick="switchAdminTab('textos')">Textos gerais</button>
+    </div>
+    <div class="admin-section active" id="atab-armacoes">
+      <div class="product-edit-list" id="productEditList"></div>
+      <div class="product-edit-inner" id="productEditInner">
+        <button class="back-btn" onclick="showProductList()">← Voltar para lista</button>
+        <div class="text-edit-label" id="editingLabel" style="margin-bottom:.75rem"></div>
+        <div style="margin-bottom:.75rem">
+          <div class="text-edit-label">Foto da armação</div>
+          <div class="upload-zone">
+            <input type="file" id="productFileInput" accept="image/*" onchange="handleProductPhoto(event)">
+            <img id="productPhotoPreview" class="upload-preview" src="" alt="">
+            <div class="upload-zone-label">Clique para selecionar a foto do computador</div>
+            <div class="upload-zone-sub">JPG ou PNG recomendado</div>
+          </div>
+        </div>
+        <div class="m-row"><label>Nome da armação</label><input type="text" id="editPName"></div>
+        <div class="m-row"><label>Marca</label><input type="text" id="editPBrand"></div>
+        <div class="m-row"><label>Preço (R$)</label><input type="number" id="editPPrice"></div>
+        <div class="m-row"><label>Tag (Novo / Destaque)</label><input type="text" id="editPTag"></div>
+        <button class="save-section-btn" onclick="saveProduct()">Salvar armação</button>
+      </div>
+    </div>
+    <div class="admin-section" id="atab-sobre">
+      <div class="text-edit-list">
+        <div style="margin-bottom:.75rem">
+          <div class="text-edit-label">Foto do fundador</div>
+          <div class="upload-zone">
+            <input type="file" id="founderInput2" accept="image/*" onchange="handleFounderPhoto(event)">
+            <img id="founderPreview2" class="upload-preview" src="" alt="">
+            <div class="upload-zone-label">Clique para selecionar a foto</div>
+            <div class="upload-zone-sub">JPG ou PNG — formato retrato recomendado</div>
+          </div>
+        </div>
+        <div class="text-edit-item"><div class="text-edit-label">Nome do fundador</div><input class="text-edit-input" id="adminNome" value="Nome do Fundador"></div>
+        <div class="text-edit-item"><div class="text-edit-label">Cargo</div><input class="text-edit-input" id="adminCargo" value="Fundador &amp; Especialista em Visagismo"></div>
+        <div class="text-edit-item"><div class="text-edit-label">Biografia — parágrafo 1</div><textarea class="text-edit-input" id="adminBio1" rows="3">Biografia aqui.</textarea></div>
+        <div class="text-edit-item"><div class="text-edit-label">Biografia — parágrafo 2</div><textarea class="text-edit-input" id="adminBio2" rows="3">História da criação aqui.</textarea></div>
+        <div class="text-edit-item"><div class="text-edit-label">Frase de destaque</div><input class="text-edit-input" id="adminQuote" value='"A arte de emoldurar o olhar."'></div>
+      </div>
+      <button class="save-section-btn" onclick="saveSobre()">Salvar Sobre</button>
+    </div>
+    <div class="admin-section" id="atab-textos">
+      <div class="text-edit-list">
+        <div class="text-edit-item"><div class="text-edit-label">Slogan</div><input class="text-edit-input" id="adminSlogan" value="A ARTE DE EMOLDURAR O SEU OLHAR"></div>
+        <div class="text-edit-item"><div class="text-edit-label">Horário Seg–Sex</div><input class="text-edit-input" id="adminH1" value="09h às 17h30"></div>
+        <div class="text-edit-item"><div class="text-edit-label">Horário Sábado</div><input class="text-edit-input" id="adminH2" value="09h às 13h"></div>
+      </div>
+      <button class="save-section-btn" onclick="alert('Salvo!')">Salvar</button>
+    </div>
+    <div class="admin-logout-strip">
+      <button class="admin-logout-btn" onclick="adminLogout()">Sair da conta admin</button>
+    </div>
+  </div>
+</div>
+<!-- LENS MODAL -->
+<div class="modal-overlay" id="lensModal" onclick="if(event.target===this)closeLens()">
+  <div class="modal lens-modal">
+    <button class="modal-close" onclick="closeLens()">✕</button>
+    <div class="lens-steps"><div class="lstep done" id="lstep0"></div><div class="lstep" id="lstep1"></div></div>
+    <div class="modal-title" style="font-size:1.1rem;margin-bottom:.2rem">Selecione sua indicação</div>
+    <div class="modal-sub" style="font-size:.78rem">Com base na sua prescrição, escolha sua lente.</div>
+    <div class="lens-product-header" id="lensProductHeader"></div>
+    <div class="lens-section-title">Tipo de lente</div>
+    <div class="lens-options" id="lensOptions"></div>
+    <button class="lens-confirm-btn" id="lensConfirmBtn" onclick="confirmLens()" disabled>Adicionar à reserva</button>
+  </div>
+</div>
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">ATELIER DA VISÃO</div>
+      <div class="footer-slogan">A ARTE DE EMOLDURAR O SEU OLHAR</div>
+    </div>
+    <div>
+      <div class="f-title">Contato</div>
+      <a class="f-link" href="https://wa.me/5521964497651" target="_blank">
+        <svg class="f-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+        (21) 96449-7651
+      </a>
+      <a class="f-link" href="mailto:pintoeamorimoticas@hotmail.com">
+        <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        pintoeamorimoticas@hotmail.com
+      </a>
+      <a class="f-link" href="https://www.google.com/maps/search/Av.+Ministro+Ary+Franco+109+Bangu+Rio+de+Janeiro" target="_blank">
+        <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Av. Min. Ary Franco, 109 — Lj. S / Galeria Matilde — Bangu, RJ
+      </a>
+    </div>
+    <div>
+      <div class="f-title">Horário</div>
+      <div style="font-size:.8rem;line-height:2.1">
+        <div>Seg – Sex: 09h às 17h30</div>
+        <div>Sábado: 09h às 13h</div>
+        <div style="color:rgba(243,243,243,.35)">Domingo: Fechado</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 ATELIER DA VISÃO. TODOS OS DIREITOS RESERVADOS.</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
